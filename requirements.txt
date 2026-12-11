@@ -1,0 +1,3 @@
+# Pure Python 3.11 standard library runtime (zero third-party packages required)
+# All numeric scaling, exact rational folding, SQLite WAL ledger, CLI, and HTTP API
+# run directly on CPython 3.11+ built-in modules.

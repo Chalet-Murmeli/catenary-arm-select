@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "catenary-arm-select"
+version = "1.0.0"
+description = "Batch-invariant micro-batch gradient accumulation and deterministic cantilever arm hardware ranking for high-speed railway overhead catenary lines."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+catenary-arm-select = "catenary_arm_select.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

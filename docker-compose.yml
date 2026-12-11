@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    container_name: catenary-arm-select
+    ports:
+      - "18491:18491"
+    environment:
+      PYTHONPATH: /app/src
+      CATENARY_LEDGER_DB: /tmp/catenary_arm_select.db
+      CATENARY_HTTP_HOST: 0.0.0.0
+      CATENARY_HTTP_PORT: 18491
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:18491/healthz', timeout=2).read()"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
